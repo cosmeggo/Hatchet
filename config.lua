@@ -1,3 +1,3 @@
 return {
-    ["divine_shader"] = true
+    evolutions = true
 }

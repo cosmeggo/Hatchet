@@ -16,7 +16,6 @@ Much like a matryoshka doll, UIBox objects can contain smaller UIBox objects.
 
 --]]
 
-
 HATCH.config_tab = function() -- Credit to Metanite64 for the code <3
   return {
     n = G.UIT.ROOT, -- the big boss node
@@ -33,10 +32,10 @@ HATCH.config_tab = function() -- Credit to Metanite64 for the code <3
        { n = G.UIT.T, config = { text = "Settings", colour = G.C.WHITE, scale = 0.6 }} -- text node! contains color and scale
       }},
       create_toggle { -- the toggle itself
-        label = "Enable Divine Shader",
+        label = "Enable Evolved Jokers (Requires Restart)",
         active_colour = HEX("484cdb"),
         ref_table = HATCH.config,
-        ref_value = "divine_shader"
+        ref_value = "evolutions"
       },
     }}
 end

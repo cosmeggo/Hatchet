@@ -93,8 +93,9 @@ return {
             m_hatch_sulfur = {
                 name = "Sulfur",
                 text = {
-                    "Permanently gain {C:mult}+1{}",
-                    "Mult when scored"
+                    "Enhanced card gains",
+                    "{C:mult}+1{} Mult",
+                    "when scored"
                 },
             },
             m_hatch_mercury = {
@@ -120,10 +121,8 @@ return {
                 name = "Hatchet",
                 text = {
                     {
-                        "{X:red,C:white}X#1#{} Mult on",
+                        "{X:red,C:white}X#1#{} Mult on the",
                         "{C:attention}first hand of round{}",
-                    },
-                    {
                         "{C:red}Destroy{} played cards"
                     }
                 },
@@ -142,7 +141,8 @@ return {
                 text = {
                     "{C:blue}+#1#{} Chips",
                     "{C:blue}-#2#{} Chips per",
-                    "{C:planet}poker hand{} upgrade"
+                    "{C:planet}poker hand{}",
+                    "upgrade"
                 },
             },
             j_hatch_earthquake = {
@@ -179,7 +179,7 @@ return {
                 text = {
                     "All played {C:attention}7s{}",
                     "become {C:attention}Mercury{}",
-                    "cards when scored",
+                    "{C:attention}Cards{} when scored",
                 },
             },
             j_hatch_sevensisters = {
@@ -193,14 +193,15 @@ return {
             j_hatch_diaryentry = {
                 name = "Diary Entry",
                 text = {
-                    "{C:blue}Common Jokers{} each give {C:blue}50{} Chips"
+                    "{C:blue}Common Jokers{} each",
+                    "give {C:blue}+#1#{} Chips"
                 },
             },
             j_hatch_blackjoker = {
                 name = "Black Joker",
                 text = {
                     "{C:dark_edition}Negative{} Jokers",
-                    "are {C:attention}#1#X{} more",
+                    "are {C:attention}5X{} more",
                     "likely to appear"
                 },
             },
@@ -751,7 +752,7 @@ return {
                     "a {C:attention}Sulfur Card{}",
                     "a {C:attention}Mercury Card{}",
                     "and a {C:attention}Salt Card{}",
-                    "create a {C:dark_edition}Divine Card{}",
+                    "give {C:white,X:mult}X#1#{} Mult",
                 },
             },
             j_hatch_pleadeal = {
@@ -814,7 +815,7 @@ return {
             j_hatch_clocktower = {
                 name = "Clock Tower",
                 text = {
-                    "Create a {C:dark_edition}Divine Card{}",
+                    "Create a {C:spectral}Cryptid{}",
                     "every {C:attention}#1#{} hands played",
                     "{C:inactive}(#2#){}",
                     "{C:inactive,s:0.8}(Must have room){}"

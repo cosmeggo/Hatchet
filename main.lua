@@ -125,7 +125,13 @@ assert(SMODS.load_file("src/sephirot.lua"))()
 assert(SMODS.load_file("src/sounds.lua"))()
 assert(SMODS.load_file("src/stakes.lua"))()
 assert(SMODS.load_file("src/stickers.lua"))()
--- assert(SMODS.load_file("src/ui.lua"))()
+assert(SMODS.load_file("src/ui.lua"))()
+
+-- Optional load
+if HATCH.config.evolutions == true then
+    assert(SMODS.load_file("src/evojokers.lua"))()
+    assert(SMODS.load_file("src/numinous.lua"))()
+end
 
 -- Consumable Definitions
 SMODS.ConsumableType {
@@ -148,6 +154,7 @@ SMODS.ConsumableType {
     secondary_colour = HEX('484cdb'),
     collection_rows = { 5, 5 },
     shop_rate = 0,
+    no_collection = not HATCH.config.evolutions, -- credit to All in Jest
     loc_txt = {
         name = "Divine",
         collection = "Divine Cards",
@@ -195,3 +202,41 @@ SMODS.current_mod.menu_cards = function()
         remove_original = true
     }
 end
+
+-- Evolved Jokers pool
+SMODS.ObjectType({
+    key = "hatch_evojokers", -- The prefix is not added automatically so it's recommended to add it yourself
+    default = "j_hatch_divine_mime",
+    cards = {
+        j_hatch_divine_hatchet = true,
+        j_hatch_divine_loveletter = true,
+        j_hatch_divine_wildside = true,
+        j_hatch_divine_fourleaf = true,
+        j_hatch_divine_ball = true,
+        j_hatch_divine_trousers = true,
+        j_hatch_divine_banner = true,
+        j_hatch_divine_mime = true,
+        j_hatch_divine_fist = true,
+        j_hatch_divine_space = true,
+        j_hatch_divine_musketeer = true,
+        j_hatch_divine_guard = true,
+        j_hatch_divine_ritual = true,
+        j_hatch_divine_ballot = true,
+        j_hatch_divine_tree = true,
+        j_hatch_divine_summit = true,
+        j_hatch_divine_8_ball = true,
+        j_hatch_divine_scholar = true,
+        j_hatch_divine_fibonacci = true,
+        j_hatch_divine_hiker = true,
+        j_hatch_divine_riffraff = true,
+        j_hatch_divine_vagabond = true,
+        j_hatch_divine_baseball = true,
+        j_hatch_divine_ticket = true,
+        j_hatch_divine_stuntman = true,
+        j_hatch_divine_smeared = true,
+        j_hatch_divine_walkie_talkie = true,
+        j_hatch_divine_buckler = true,
+        j_hatch_divine_mail = true,
+        j_hatch_divine_license = true,
+    },
+})
