@@ -1,3 +1,4 @@
 return {
-    evolutions = true
+    evolutions = true,
+    difficulty = true
 }

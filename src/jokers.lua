@@ -455,8 +455,7 @@ SMODS.Joker {
     atlas = 'HatchetJokers',
 
     calculate = function(self, card, context)
-        if context.cardarea == G.jokers and context.end_of_round and G.GAME.current_round.hands_played == 1
-            and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
+        if context.after and SMODS.last_hand_oneshot and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
             G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
             G.E_MANAGER:add_event(Event({
                 func = (function()
@@ -473,7 +472,7 @@ SMODS.Joker {
                 colour = G.C.SECONDARY_SET.Spectral
             }
         else
-            if context.cardarea == G.jokers and context.end_of_round and G.GAME.current_round.hands_played > 1 then
+            if context.after and not SMODS.last_hand_oneshot then
                 SMODS.destroy_cards(card, nil, nil, true)
                 return {
                     message = localize('k_extinct_ex')
@@ -486,11 +485,10 @@ SMODS.Joker {
 -- Tricky Joker
 SMODS.Joker {
     key = "tricky",
-    config = { extra = {} },
     pos = { x = 4, y = 1 },
     cost = 5,
     rarity = 1,
-    blueprint_compat = true,
+    blueprint_compat = false,
     eternal_compat = true,
     perishable_compat = true,
     unlocked = true,
@@ -559,7 +557,7 @@ SMODS.Joker {
 -- Azure Card
 SMODS.Joker {
     key = "azurecard",
-    config = { extra = { chips = 0, chip_mod = 50, reward = true } },
+    config = { extra = { chips = 0, chip_mod = 20, reward = true } },
     pos = { x = 6, y = 1 },
     cost = 5,
     rarity = 1,
@@ -660,7 +658,7 @@ SMODS.Joker {
     config = { extra = { xmult = 3 } },
     pos = { x = 8, y = 1 },
     cost = 9,
-    rarity = 3,
+    rarity = 2,
     blueprint_compat = true,
     eternal_compat = true,
     perishable_compat = true,
@@ -725,7 +723,7 @@ SMODS.Joker {
     config = { extra = { xmult = 3, odds = 6 } },
     pos = { x = 0, y = 2 },
     cost = 7,
-    rarity = 2,
+    rarity = 3,
     blueprint_compat = true,
     eternal_compat = true,
     perishable_compat = true,

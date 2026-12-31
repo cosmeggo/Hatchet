@@ -30,17 +30,34 @@ return {
                     "and {C:attention}#2#{}",
                 },
             },
-            b_hatch_numinous = {
-                name = "Numinous Deck",
+            b_hatch_argyle = {
+                name = "Argyle Deck",
                 text = {
-                    "{C:dark_edition}Divine{} cards",
-                    "may appear in the shop",
+                    "Start run with",
+                    "{C:attention}+1{} card in",
+                    "Booster Packs"
                 },
-                unlock = {
-                    "Win a run with any",
-                    "deck on at least",
-                    "{V:1}#1#{} difficulty",
-                }
+            },
+            b_hatch_damask = {
+                name = "Damask Deck",
+                text = {
+                    "Start run with",
+                    "an {C:attention}#1#{}",
+                },
+            },
+            b_hatch_sinful = {
+                name = "Sinful Deck",
+                text = {
+                    "{C:red}Qlippoth{} cards may",
+                    "appear in the shop,",
+                    "start with a {C:red}Thaumiel{} card"
+                },
+            },
+            b_hatch_plaid = {
+                name = "Plaid Deck",
+                text = {
+                    "{C:attention}+1{} voucher per shop",
+                },
             },
         }, -- Blinds start below
         Blind = {
@@ -115,6 +132,40 @@ return {
                     "when scored"
                 },
             },
+            m_hatch_hindered = {
+                name = "Hindered",
+                text = {
+                    "Enhanced card gives",
+                    "{X:red,C:white}X#2#{} Mult when {C:attention}scored{}",
+                    "and {C:red}+#1#{} Mult when {C:attention}held in hand{}",
+                },
+            },
+            m_hatch_concealed = {
+                name = "Concealed",
+                text = {
+                    {
+                    "No rank or suit",
+                    },
+                    {
+                    "{C:attention}+#1#{} hand size",
+                    "when discarded, {C:attention}resets{}",
+                    "at end of round"
+                    },
+                },
+            },
+            m_hatch_obscene = {
+                name = "Obscene",
+                text = {
+                    {
+                    "Enhanced card gives",
+                    "{C:money}-$#3#{} when scored",
+                    },
+                    {
+                    "{C:green}#1# in #2#{} chance",
+                    "to give {C:money}$#4#{} when scored",
+                    }
+                },
+            },
         }, -- Jokers start below
         Joker = {
             j_hatch_hatchet = {
@@ -141,8 +192,7 @@ return {
                 text = {
                     "{C:blue}+#1#{} Chips",
                     "{C:blue}-#2#{} Chips per",
-                    "{C:planet}poker hand{}",
-                    "upgrade"
+                    "{C:attention}poker hand{} upgrade",
                 },
             },
             j_hatch_earthquake = {
@@ -244,7 +294,7 @@ return {
                     },
                     {
                         "{C:red}Self destruct{} if blind",
-                        "is not beaten in one hand"
+                        "is {C:attention}not beaten{} in one hand"
                     },
                 },
             },
@@ -282,9 +332,8 @@ return {
             j_hatch_fortress = {
                 name = "Fortress",
                 text = {
-                    "{X:mult,C:white}X#1#{} Mult",
-                    "if no discards are used",
-                    "by the end of round"
+                    "{X:mult,C:white}X#1#{} Mult if {C:attention}no discards{}",
+                    "are used by end of round",
                 },
             },
             j_hatch_d20 = {
@@ -312,9 +361,8 @@ return {
             j_hatch_sunset = {
                 name = "Sunset",
                 text = {
-                    "{X:chips,C:white}X#1#{} Chips",
-                    "in the {C:attention}first hand{}",
-                    "of round"
+                    "{X:chips,C:white}X#1#{} Chips in the",
+                    "{C:attention}first hand{} of round",
                 },
             },
             j_hatch_pizza = {
@@ -1301,12 +1349,12 @@ return {
                 name = "Windows NT5",
                 text = {
                     {
-                    "First played {C:attention}5{}",
-                    "gives {X:mult,C:white} X#1# {} Mult",
-                    "when scored",
+                        "First played {C:attention}5{}",
+                        "gives {X:mult,C:white} X#1# {} Mult",
+                        "when scored",
                     },
                     {
-                    "{C:inactive}Warning, very loud!{}"
+                        "{C:inactive}Warning, very loud!{}"
                     }
                 },
             },
@@ -1314,13 +1362,13 @@ return {
                 name = "Linux Mint",
                 text = {
                     {
-                    "Gain {C:red}+#2#{} Mult per",
-                    "{C:attention}successful probability{}",
-                    "Lose {C:red}-#2#{} Mult per",
-                    "{C:attention}unsuccessful{} probability",
+                        "Gain {C:red}+#2#{} Mult per",
+                        "{C:attention}successful probability{}",
+                        "Lose {C:red}-#2#{} Mult per",
+                        "{C:attention}unsuccessful{} probability",
                     },
                     {
-                    "{C:inactive}(Currently{} {C:red}+#1#{} {C:inactive}Mult)"
+                        "{C:inactive}(Currently{} {C:red}+#1#{} {C:inactive}Mult)"
                     }
                 },
             },
@@ -1402,225 +1450,91 @@ return {
                     "{C:inactive}(Must have room){}",
                 },
             },
-        }, -- Divine (Cards) starts below
-        hatch_divine = {
-            c_hatch_daat = {
-                name = "Da'at",
+        }, -- Qlippoth (Cards) start below
+        hatch_qlippoth = {
+            c_hatch_thaumiel = {
+                name = "Thaumiel",
                 text = {
-                    "Create {C:dark_edition}Etz Chaim{}",
+                    "Duplicate a {C:attention}random{}",
+                    "card held in hand"
                 },
             },
-            c_hatch_soul_of_hatchet = {
-                name = "Soul of Hatchet",
+            c_hatch_ghogiel = {
+                name = "Ghogiel",
                 text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
+                    "Convert a {C:attention}random{}",
+                    "card held in hand into a",
+                    "{C:attention}Hindered Card{}"
                 },
             },
-            c_hatch_soul_of_loveletter = {
-                name = "Soul of Love Letter",
+            c_hatch_satariel = {
+                name = "Satariel",
                 text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
+                    "Convert a {C:attention}random{}",
+                    "card held in hand into a",
+                    "{C:attention}Concealed Card{}"
                 },
             },
-            c_hatch_soul_of_wildside = {
-                name = "Soul of Wildside",
+            c_hatch_agshekeloh = {
+                name = "Agshekeloh",
                 text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
+                    "{C:attention}#1#{} random cards",
+                    "held in hand are debuffed",
+                    "Earn {C:money}$#2#{}"
                 },
             },
-            c_hatch_soul_of_ball = {
-                name = "Soul of Steel Ball",
+            c_hatch_golohab = {
+                name = "Golohab",
                 text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
+                    "{C:attention}#2#{} random cards",
+                    "held in hand are debuffed",
+                    "Create a {C:attention}#1#{}"
                 },
             },
-            c_hatch_soul_of_clover = {
-                name = "Soul of Clover",
+            c_hatch_tagiriron = {
+                name = "Tagiriron",
                 text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
+                    "Add a {C:attention}Black Seal{}",
+                    "to {C:attention}1{} selected",
+                    "card in your hand"
                 },
             },
-            c_hatch_soul_of_banner = {
-                name = "Soul of Banner",
+            c_hatch_gharab = {
+                name = "Gharab Tzerek",
                 text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
+                    "Create two random",
+                    "{C:red}Qlippoth Cards{}",
+                    "Lose {C:money}$6{}"
                 },
             },
-            c_hatch_soul_of_mime = {
-                name = "Soul of Mime",
+            c_hatch_samael = {
+                name = "Samael",
                 text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
+                    {
+                    "{C:attention}#1#{} random cards",
+                    "held in hand are debuffed",
+                    },
+                    {
+                    "Increase all cards held",
+                    "in hand by {C:attention}1{} rank",
+                    }
                 },
             },
-            c_hatch_soul_of_fist = {
-                name = "Soul of Fist",
+            c_hatch_gamaliel = {
+                name = "Gamaliel",
                 text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
+                    "Convert a {C:attention}random{}",
+                    "card held in hand into a",
+                    "{C:attention}Obscene Card{}"
                 },
             },
-            c_hatch_soul_of_space = {
-                name = "Soul of Space Joker",
+            c_hatch_lilith = {
+                name = "Lilith",
                 text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
+                    "{C:dark_edition}+#1#{} Joker Slot",
+                    "{C:red}-2{} hand size",
                 },
             },
-            c_hatch_soul_of_trousers = {
-                name = "Soul of Trousers",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-            c_hatch_soul_of_musketeer = {
-                name = "Soul of Musketeer",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-            c_hatch_soul_of_guard = {
-                name = "Soul of Guard",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-            c_hatch_soul_of_ritual = {
-                name = "Soul of Ritual",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-            c_hatch_soul_of_ballot = {
-                name = "Soul of Ballot",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-            c_hatch_soul_of_tree = {
-                name = "Soul of Tree",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-            c_hatch_soul_of_summit = {
-                name = "Soul of Summit",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-            c_hatch_soul_of_8_ball = {
-                name = "Soul of 8-Ball",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-            c_hatch_soul_of_fibonacci = {
-                name = "Soul of Fibonacci",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-            c_hatch_soul_of_scholar = {
-                name = "Soul of Scholar",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-            c_hatch_soul_of_hiker = {
-                name = "Soul of Hiker",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-            c_hatch_soul_of_riffraff = {
-                name = "Soul of Riff-Raff",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-            c_hatch_soul_of_rebate = {
-                name = "Soul of Rebate",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-            c_hatch_soul_of_vagabond = {
-                name = "Soul of Vagabond",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-            c_hatch_soul_of_baseball = {
-                name = "Soul of Baseball",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-            c_hatch_soul_of_walkie_talkie = {
-                name = "Soul of Walkie Talkie",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-            c_hatch_soul_of_ticket = {
-                name = "Soul of Ticket",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-            c_hatch_soul_of_swashbuckler = {
-                name = "Soul of Swashbuckler",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-            c_hatch_soul_of_smeared = {
-                name = "Soul of Smeared",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-            c_hatch_soul_of_stuntman = {
-                name = "Soul of Stuntman",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-            c_hatch_soul_of_license = {
-                name = "Soul of License",
-                text = {
-                    "A mysterious card with",
-                    "a {C:enhanced}unique effect{}",
-                },
-            },
-
         }, -- Stakes starts below
         Stake = {
             stake_hatch_infernal = {
@@ -1663,6 +1577,14 @@ return {
             },
         }, -- Other starts below
         Other = {
+            hatch_black_seal = {
+                name = "Black Seal",
+                text = {
+                    "Temporarily upgrade",
+                    "played hand by",
+                    "{C:attention}+1{} level"
+                },
+            },
             hatch_burdened = {
                 name = "Burdened",
                 text = {
@@ -1743,11 +1665,35 @@ return {
                     "be used immediately",
                 },
             },
-            p_hatch_divine_pack = {
-                name = "Divine Pack",
+            p_hatch_qlippoth_normal_1 = {
+                name = "Qlippoth Pack",
                 text = {
                     "Choose {C:attention}#1#{} of up to",
-                    "{C:attention}#2#{C:dark_edition} Divine{} cards to",
+                    "{C:attention}#2#{C:red} Qlippoth{} cards to",
+                    "be used immediately",
+                },
+            },
+            p_hatch_qlippoth_normal_2 = {
+                name = "Qlippoth Pack",
+                text = {
+                    "Choose {C:attention}#1#{} of up to",
+                    "{C:attention}#2#{C:red} Qlippoth{} cards to",
+                    "be used immediately",
+                },
+            },
+            p_hatch_qlippoth_jumbo_1 = {
+                name = "Qlippoth Pack",
+                text = {
+                    "Choose {C:attention}#1#{} of up to",
+                    "{C:attention}#2#{C:red} Qlippoth{} cards to",
+                    "be used immediately",
+                },
+            },
+            p_hatch_qlippoth_mega_1 = {
+                name = "Qlippoth Pack",
+                text = {
+                    "Choose {C:attention}#2#{} of up to",
+                    "{C:attention}#3#{C:red} Qlippoth{} cards to",
                     "be used immediately",
                 },
             },
@@ -1773,7 +1719,23 @@ return {
                     "{C:attention}+1{} booster pack per shop",
                 }
             },
-        }
+        }, -- Tags start below
+        Tag = {
+            tag_hatch_rational = {
+                name = "Rational Tag",
+                text = {
+                    "Gives a free",
+                    "{C:green}Sephirot Pack{}",
+                },
+            },
+            tag_hatch_empirical = {
+                name = "Empirical Tag",
+                text = {
+                    "Gives a free",
+                    "{C:red}Qlippoth Pack{}",
+                },
+            },
+        },
     },
     misc = {
         challenge_names = {
@@ -1783,8 +1745,7 @@ return {
             c_hatch_stockmarket = "Stock Market",
             c_hatch_skyhigh = "Sky High",
             c_hatch_blindspot = "Blind Spot",
-            c_hatch_treeoflife = "Tree of Life",
-            c_hatch_etherealchev = "Ethereal Chevron Needle",
+            c_hatch_yuri = "Bluestorm Yuri",
         },
         dictionary = {
             b_hatch_sephirot_cards = "Sephirot Cards",
@@ -1796,6 +1757,7 @@ return {
             hatch_burdened = "Burdened",
             hatch_divine = "Divine",
             hatch_sephirot = "Sephirot",
+            hatch_black_seal = "Black Seal",
         },
     }
 }

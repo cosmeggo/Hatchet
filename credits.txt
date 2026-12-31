@@ -4,7 +4,6 @@ cosmeggo
 
 == Art ==
 
-cassknows
 LasagnaFelidae
 Jewel Sparkles
 Inky
@@ -30,6 +29,7 @@ Trip6Lexi
 
 == Special Thanks ==
 
+cassknows
 aikoyori - without them this mod wouldn't exist
 PokerthePoker
 SLDTyp0

@@ -84,17 +84,25 @@ SMODS.Atlas({
     atlas_table = "ANIMATION_ATLAS"
 })
 
-SMODS.Atlas({ -- Crossmod Content
-    key = "HatchetCrossJokers",
-    path = "HatchetCrossJokers.png",
+SMODS.Atlas({
+    key = "HatchetTags",
+    path = "HatchetTags.png",
+    px = 34,
+    py = 34,
+    atlas_table = "ASSET_ATLAS"
+})
+
+SMODS.Atlas({
+    key = "HatchetSeals",
+    path = "HatchetSeals.png",
     px = 71,
     py = 95,
     atlas_table = "ASSET_ATLAS"
 })
 
 SMODS.Atlas({ -- Crossmod Content
-    key = "HatchetCrossConsumables",
-    path = "HatchetCrossConsumables.png",
+    key = "HatchetCrossJokers",
+    path = "HatchetCrossJokers.png",
     px = 71,
     py = 95,
     atlas_table = "ASSET_ATLAS"
@@ -115,22 +123,22 @@ assert(SMODS.load_file("src/backs.lua"))()
 assert(SMODS.load_file("src/blinds.lua"))()
 assert(SMODS.load_file("src/boosters.lua"))()
 assert(SMODS.load_file("src/challenges.lua"))()
-assert(SMODS.load_file("src/crossmod.lua"))() -- crossmod content
-assert(SMODS.load_file("src/divine.lua"))()
 assert(SMODS.load_file("src/editions.lua"))()
 assert(SMODS.load_file("src/enhancements.lua"))()
 assert(SMODS.load_file("src/jokers.lua"))()
-assert(SMODS.load_file("src/rarities.lua"))()
+assert(SMODS.load_file("src/qlippoth.lua"))()
+assert(SMODS.load_file("src/seals.lua"))()
 assert(SMODS.load_file("src/sephirot.lua"))()
 assert(SMODS.load_file("src/sounds.lua"))()
-assert(SMODS.load_file("src/stakes.lua"))()
 assert(SMODS.load_file("src/stickers.lua"))()
+assert(SMODS.load_file("src/tags.lua"))()
 assert(SMODS.load_file("src/ui.lua"))()
+assert(SMODS.load_file("src/crossmod.lua"))() -- crossmod content
 
 -- Optional load
-if HATCH.config.evolutions == true then
-    assert(SMODS.load_file("src/evojokers.lua"))()
-    assert(SMODS.load_file("src/numinous.lua"))()
+
+if HATCH.config.difficulty == true then
+    assert(SMODS.load_file("src/stakes.lua"))()
 end
 
 -- Consumable Definitions
@@ -148,20 +156,16 @@ SMODS.ConsumableType {
 }
 
 SMODS.ConsumableType {
-    key = 'hatch_divine',
-    default = 'c_hatch_daat',
-    primary_colour = HEX('484cdb'),
-    secondary_colour = HEX('484cdb'),
+    key = 'hatch_qlippoth',
+    default = 'c_hatch_thaumiel',
+    primary_colour = HEX('f34d6a'),
+    secondary_colour = HEX('f34d6a'),
     collection_rows = { 5, 5 },
     shop_rate = 0,
-    no_collection = not HATCH.config.evolutions, -- credit to All in Jest
     loc_txt = {
-        name = "Divine",
-        collection = "Divine Cards",
-    },
-    select_card = function(self, card, pack)
-        return "consumeables"
-    end
+        name = "Qlippoth",
+        collection = "Qlippoth Cards",
+    }
 }
 
 --- Main Menu Colours (Credit to Cryptid and JoyousSpring)
@@ -202,41 +206,3 @@ SMODS.current_mod.menu_cards = function()
         remove_original = true
     }
 end
-
--- Evolved Jokers pool
-SMODS.ObjectType({
-    key = "hatch_evojokers", -- The prefix is not added automatically so it's recommended to add it yourself
-    default = "j_hatch_divine_mime",
-    cards = {
-        j_hatch_divine_hatchet = true,
-        j_hatch_divine_loveletter = true,
-        j_hatch_divine_wildside = true,
-        j_hatch_divine_fourleaf = true,
-        j_hatch_divine_ball = true,
-        j_hatch_divine_trousers = true,
-        j_hatch_divine_banner = true,
-        j_hatch_divine_mime = true,
-        j_hatch_divine_fist = true,
-        j_hatch_divine_space = true,
-        j_hatch_divine_musketeer = true,
-        j_hatch_divine_guard = true,
-        j_hatch_divine_ritual = true,
-        j_hatch_divine_ballot = true,
-        j_hatch_divine_tree = true,
-        j_hatch_divine_summit = true,
-        j_hatch_divine_8_ball = true,
-        j_hatch_divine_scholar = true,
-        j_hatch_divine_fibonacci = true,
-        j_hatch_divine_hiker = true,
-        j_hatch_divine_riffraff = true,
-        j_hatch_divine_vagabond = true,
-        j_hatch_divine_baseball = true,
-        j_hatch_divine_ticket = true,
-        j_hatch_divine_stuntman = true,
-        j_hatch_divine_smeared = true,
-        j_hatch_divine_walkie_talkie = true,
-        j_hatch_divine_buckler = true,
-        j_hatch_divine_mail = true,
-        j_hatch_divine_license = true,
-    },
-})
